@@ -1,0 +1,29 @@
+name: tests
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      db:
+        image: postgres:19
+        env:
+          POSTGRES_USER: ops
+          POSTGRES_PASSWORD: ops_test_only
+          POSTGRES_DB: marketplace
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U ops -d marketplace"
+          --health-interval 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql+psycopg2://ops:ops_test_only@localhost:5432/marketplace
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.15"
+      - run: pip install -r requirements.txt
+      - run: python src/db.py sql/01_schema.sql
+      - run: python src/db.py tests/fixtures/seed.sql
+      - run: python src/db.py sql/02_views.sql
+      - run: pytest -v
