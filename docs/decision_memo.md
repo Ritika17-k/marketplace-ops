@@ -11,6 +11,11 @@ Shorter delivery promises are a likely contributing factor.
 | July | 20.3 | 8.9 | 10.7% | 3.4% |
 | August | 15.8 | 7.7 | 5.1% | 6.2% |
 
+## Earlier spike
+The late rate reached about 19% in March 2018, when average delivery
+took 16.2 days. Slow delivery appears to have contributed, unlike the
+June to August rise. The reason for the slowdown is not yet investigated.
+
 ## Recommended action
 Operations should review how delivery estimates are set, starting with
 the states and sellers that have the most late orders. Test a longer
@@ -22,3 +27,4 @@ estimate there and track late rate and order completion.
   than July (23.5 vs 20.3 days) but a higher late rate (6.6% vs 3.4%).
 - Only delivered orders are included, so August may look better than it was.
 - The data cannot show whether longer promises would reduce sales.
+
