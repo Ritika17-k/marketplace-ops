@@ -3,3 +3,6 @@ sqlalchemy
 psycopg2-binary
 python-dotenv
 pytest
+scikit-learn
+xgboost
+joblib
