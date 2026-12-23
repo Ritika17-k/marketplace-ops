@@ -33,3 +33,8 @@ Data tests, anomaly detection, delay prediction, AI agents and dashboards.
 ## Data
 Brazilian E-Commerce Public Dataset by Olist (Kaggle), CC BY-NC-SA 4.0.
 The data is not included in this repository.
+
+
+## Dashboard
+![Executive Overview](docs/images/overview.png)
+![Seller Intelligence](docs/images/sellers.png)
