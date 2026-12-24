@@ -15,7 +15,9 @@ More details are in my [decision memo](docs/decision_memo.md).
 ![Executive Overview](docs/images/overview.png)
 ![Seller Intelligence](docs/images/seller.png)
 ![Regional Analysis](docs/images/regional.png)
-
+![App](docs/images/app.png)
+![App](docs/images/app-1.png)
+![App](docs/images/app-2.png)
 ## What I built
 - A PostgreSQL database, data loader, KPI views and data tests
 - A three-page Power BI dashboard
