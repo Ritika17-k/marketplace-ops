@@ -23,6 +23,7 @@ See the [decision memo](docs/decision_memo.md).
 - [Late-rate anomaly detector](docs/anomaly_results.md), a screening aid
 - SQL Analyst and Investigation agents using a local model (Ollama)
 - Routing check: `qwen3:8b` sent 10 of 10 sample questions to the right agent (a small test set)
+- [SQL agent evaluation](docs/sql_eval.md): prompt rules raised 10 new questions from 5/10 to 9/10 (small test set, first attempt only)
 
 ## In progress
 Reporting, Prediction and Orchestrator agents, document search and a web app.

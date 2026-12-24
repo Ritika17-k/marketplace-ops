@@ -18,8 +18,13 @@ retention(customers, repeat_customers, repeat_pct)
 late_rate is a fraction from 0 to 1. is_late is 0, 1 or NULL.
 month is a date on the first day of the month."""
 
-RULES = """Return exactly one PostgreSQL SELECT query and nothing else.
-Prefix every view with olist. Use NULLS LAST when sorting descending."""
+RULES = RULES = """Return exactly one PostgreSQL SELECT query and nothing else.
+Prefix every view with olist. Use NULLS LAST when sorting descending.
+review_score exists only in order_facts. The kpi views use avg_review.
+kpi views are already aggregated, so do not average or count their rows for order totals.
+To count orders by status or lateness, use order_facts.
+Sort ascending for lowest and descending for highest.
+When the question asks which one, add LIMIT 1."""
 
 def write_sql(question):
     reply = ask(RULES + "\n" + SCHEMA, question)

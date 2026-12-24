@@ -68,9 +68,9 @@ def matches(expected, actual):
                for column in actual.columns)
 
 
-def main():
+def main(cases=CASES, path="docs/sql_eval.md"):
     rows, passed = [], 0
-    for question, reference in CASES:
+    for question, reference in cases:
         expected = run_sql(reference)
         sql = ""
         try:
@@ -86,8 +86,8 @@ def main():
         clean = " ".join(sql.split()).replace("|", "\\|")
         rows.append(f"| {question} | {'Pass' if ok else 'Fail'} | {note.replace('|', ' ')} | `{clean}` |")
 
-    score = f"{passed}/{len(CASES)}"
-    Path("docs/sql_eval.md").write_text(
+    score = f"{passed}/{len(cases)}"
+    Path(path).write_text(
         f"# SQL agent evaluation\n\nScore: {score} on {datetime.now():%Y-%m-%d}\n\n"
         "A pass means the first column of the reference result matches a column the agent returned, "
         "in the same order.\n\n"
