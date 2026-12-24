@@ -13,7 +13,7 @@ See the [decision memo](docs/decision_memo.md).
 
 ## Dashboard
 ![Executive Overview](docs/images/overview.png)
-![Seller Intelligence](docs/images/sellers.png)
+![Seller Intelligence](docs/images/seller.png)
 ![Regional Analysis](docs/images/regional.png)
 
 ## What is built
@@ -22,6 +22,7 @@ See the [decision memo](docs/decision_memo.md).
 - [Delay prediction model](docs/model_results.md), only slightly better than no skill
 - [Late-rate anomaly detector](docs/anomaly_results.md), a screening aid
 - SQL Analyst and Investigation agents using a local model (Ollama)
+- Routing check: `qwen3:8b` sent 10 of 10 sample questions to the right agent (a small test set)
 
 ## In progress
 Reporting, Prediction and Orchestrator agents, document search and a web app.
