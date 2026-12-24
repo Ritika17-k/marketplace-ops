@@ -25,16 +25,20 @@ def queries():
             FROM olist.orders
             WHERE order_status = 'delivered' AND {WINDOW.format(col=b)}
             GROUP BY 1""",
-        "States with most late orders this month": """
-            SELECT customer_state, COUNT(is_late) AS orders, SUM(is_late) AS late
+        "Top 5 states by late orders this month": f"""
+            SELECT customer_state,
+                   SUM(is_late) FILTER (WHERE purchased_at >= CAST(:m AS date)) AS late_orders_now,
+                   ROUND(100 * AVG(is_late) FILTER (WHERE purchased_at >= CAST(:m AS date)), 1) AS late_pct_now,
+                   ROUND(100 * AVG(is_late) FILTER (WHERE purchased_at < CAST(:m AS date)), 1) AS late_pct_previous_3_months
             FROM olist.order_facts
-            WHERE purchased_at >= CAST(:m AS date)
-              AND purchased_at < CAST(:m AS date) + INTERVAL '1 month'
-            GROUP BY 1 ORDER BY late DESC NULLS LAST LIMIT 5""",
+            WHERE {WINDOW.format(col=a)}
+                        GROUP BY 1
+            HAVING COUNT(is_late) FILTER (WHERE purchased_at >= CAST(:m AS date)) >= 100
+            ORDER BY late_orders_now DESC NULLS LAST LIMIT 5""",
     }
 
 def investigate(month):
-    parts = []
+    parts = [f"Month investigated: {month}"]
     with engine.connect() as conn:
         for title, query in queries().items():
             table = pd.read_sql(text(query), conn, params={"m": month})
