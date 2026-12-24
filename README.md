@@ -1,23 +1,30 @@
 # Marketplace Operations Intelligence
 
 Investigating delivery performance in the Olist Brazilian e-commerce dataset
-with PostgreSQL, SQL and Python.
+using PostgreSQL, Python, Power BI, machine learning and a local AI model.
 
 ## Key finding
-From June to August 2018, average delivery time fell from 9.2 to 7.7 days,
-yet the late rate rose from 1.2% to 6.2%. The promised delivery window
-shrank from 28.4 to 15.8 days, a likely contributing factor.
+From June to August 2018, the late rate rose from 1.2% to 6.2% while average
+delivery got faster. In SP, the late rate jumped from 3.7% in July to 9.0% in
+August as the promised delivery window fell from 15.7 to 11.4 days. Shorter
+promises are a likely contributing factor, not a proven cause.
 
-See the [decision memo](docs/decision_memo.md) and its
-[queries](sql/04_memo_queries.sql).
+See the [decision memo](docs/decision_memo.md).
 
-## Built so far
-- PostgreSQL schema and data loader (8 tables)
-- Views for order-level, monthly and state KPIs
-- First decision memo
+## Dashboard
+![Executive Overview](docs/images/overview.png)
+![Seller Intelligence](docs/images/sellers.png)
+![Regional Analysis](docs/images/regional.png)
 
-## Planned
-Data tests, anomaly detection, delay prediction, AI agents and dashboards.
+## What is built
+- PostgreSQL schema, data loader, KPI views and data tests
+- Three-page Power BI dashboard
+- [Delay prediction model](docs/model_results.md), only slightly better than no skill
+- [Late-rate anomaly detector](docs/anomaly_results.md), a screening aid
+- SQL Analyst and Investigation agents using a local model (Ollama)
+
+## In progress
+Reporting, Prediction and Orchestrator agents, document search and a web app.
 
 ## Run it
 1. Create a PostgreSQL database named `marketplace`.
@@ -29,12 +36,11 @@ Data tests, anomaly detection, delay prediction, AI agents and dashboards.
        python src/db.py sql/01_schema.sql
        python src/load.py
        python src/db.py sql/02_views.sql
+       python src/db.py sql/05_seller_retention.sql
+
+The SQL Analyst agent also needs Ollama with `qwen3:8b`, a read-only database
+user and `READER_URL` in `.env`.
 
 ## Data
 Brazilian E-Commerce Public Dataset by Olist (Kaggle), CC BY-NC-SA 4.0.
-The data is not included in this repository.
-
-
-## Dashboard
-![Executive Overview](docs/images/overview.png)
-![Seller Intelligence](docs/images/sellers.png)
+Raw CSVs are not included. The Power BI file contains an imported copy.
