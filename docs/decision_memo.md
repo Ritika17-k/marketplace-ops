@@ -16,9 +16,13 @@ The late rate reached about 19% in March 2018, when average delivery
 took 16.2 days. Slow delivery appears to have contributed, unlike the
 June to August rise. The reason for the slowdown is not yet investigated.
 
+## August jump in SP
+From July to August, SP's late rate rose from 3.7% to 9.0%, while the
+rest of the country moved from 3.1% to 3.4%. SP deliveries got slightly
+faster (6.6 to 6.1 days), but the promise fell from 15.7 to 11.4 days.
+
 ## Recommended action
-Operations should review how delivery estimates are set, starting with
-the states and sellers that have the most late orders. Test a longer
+Operations should review delivery estimates for SP first. Test a longer
 estimate there and track late rate and order completion.
 
 ## Limitations
