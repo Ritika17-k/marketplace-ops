@@ -119,7 +119,6 @@ def run_scan(trace):
     return ("Weeks flagged by promised delivery date (a screening aid, not proof):\n"
             + weeks.tail(5).to_string(index=False))
 
-
 def run_investigation(month, note, trace, approve):
     from investigation_agent import investigate, queries
     from reporting_agent import save_report, write_report
@@ -128,6 +127,8 @@ def run_investigation(month, note, trace, approve):
         return (f"Only {count} delivered orders for {month[:7]}. "
                 f"I need at least {MIN_ORDERS} to investigate.")
     evidence = investigate(month)
+    trace["month"] = month
+    trace["evidence"] = note + evidence
     trace["steps"].append({"agent": "investigation", "queries": queries()})
     print(f"{note}{evidence}\n")
     try:
@@ -136,6 +137,8 @@ def run_investigation(month, note, trace, approve):
         return "Evidence is shown above. No report: the local model is not reachable."
     trace["report"] = report
     print(f"----------\n\n{report}\n")
+    if approve is None:
+        return "Report is waiting for approval."
     trace["approved"] = approve("Approve this report? (y/n) ").strip().lower() == "y"
     if not trace["approved"]:
         return "Report not saved."
@@ -150,12 +153,13 @@ def log(trace):
         file.write(json.dumps(trace, default=str) + "\n")
 
 
-def handle(question, approve=input):
+def handle(question, approve=input, trace=None):
     name, how = route(question)
     months = find_months(question)
-    trace = {"time": datetime.now().isoformat(timespec="seconds"),
-             "question": question, "route": name, "routed_by": how,
-             "months": months, "steps": []}
+    trace = {} if trace is None else trace
+    trace.update({"time": datetime.now().isoformat(timespec="seconds"),
+                  "question": question, "route": name, "routed_by": how,
+                  "months": months, "steps": []})
     print(f"[{name} agent, chosen by {how}]")
     try:
         if name == "data":
@@ -189,8 +193,6 @@ def handle(question, approve=input):
     trace["answer"] = answer
     log(trace)
     return answer
-
-
 if __name__ == "__main__":
     if len(sys.argv) > 1:
         print(handle(" ".join(sys.argv[1:])))

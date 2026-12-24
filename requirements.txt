@@ -6,3 +6,5 @@ pytest
 scikit-learn
 xgboost
 joblib
+
+streamlit
